@@ -59,7 +59,7 @@ ggplot(
   theme_classic()
 ```
 
-## Penguins
+## Palmer Penguins
 
 @tbl-penguins-top10 shows the first 10 penguins from the dataset.
 
