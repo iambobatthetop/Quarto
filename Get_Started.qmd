@@ -1,0 +1,81 @@
+---
+title: "Get_Started"
+format: 
+  html: default
+  pdf: default
+editor: visual
+execute:
+  echo: false
+bibliography: references.bib
+---
+
+# Introduction
+
+## Data {.smaller}
+
+Penguins dataset using the [**palmerpenguins**](https://allisonhorst.github.io/palmerpenguins/ "Palmer Penguins") library.[@horst2020]
+
+```{r}
+#| label: load-packages
+library(tidyverse)
+library(ggthemes)
+library(ggplot2)
+library(palmerpenguins)
+library(gt)
+```
+
+```{r}
+glimpse(penguins)
+```
+
+## Species
+
+@fig-bill-dims-species is a scatter plot of figure of penguins
+
+```{r}
+#| label: fig-bill-dims-species
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4
+#| fig-asp: 0.5
+#| fig-alt: |
+#|   A scatterplot of penguin bill depth and length,
+#|   colored by species. Adelie, Chinstrap and Gentoo,
+#|   form three separate clusters.
+#| fig-cap:  |
+#|   A scatterplot of penguin bill depth and length
+#|   colored by species. 
+
+ggplot(
+  penguins,
+  aes(x = bill_length_mm, y = bill_depth_mm, color = species)
+) +
+  geom_point() +
+  labs(
+    x = "Bill length (mm)",
+    y = "Bill depth (mm)",
+    color = "Species"
+  ) +
+  theme_classic()
+```
+
+## Penguins
+
+@tbl-penguins-top10 shows the first 10 penguins from the dataset.
+
+```{r}
+#| label: tbl-penguins-top10
+#| tbl-cap: First 10 Penguins
+
+penguins |>
+ select(species, island, bill_length_mm, bill_depth_mm) |>
+  slice_head(n = 10) |>
+  knitr::kable()
+
+```
+
+# Analysis
+
+## Modeling results
+
+# References

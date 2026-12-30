@@ -1,0 +1,9 @@
+project: 
+  type: website
+  
+website: 
+  title: "Welcome to Quarto"
+  navbar: 
+   left: 
+     - Get_Started.qmd
+     - About.qmd
